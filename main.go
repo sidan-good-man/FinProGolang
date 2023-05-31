@@ -1,16 +1,39 @@
 package main
 
 import (
-	"Controller"
-	"fmt"
+	"html/template"
 	"net/http"
+	"strings"
+
+	"github.com/gin-gonic/gin"
 )
 
 func main() {
-	var mux = http.NewServeMux()
-	fs := http.FileServer(http.Dir("./assets/"))
-	http.Handle("/assets/", http.StripPrefix("/assets/", fs))
-	mux.HandleFunc("/", Controller.IndexHandler)
-	fmt.Println("server started at localhost:5050")
-	http.ListenAndServe(":5050", mux)
+	// Make a router for the go Gin Gonic
+	router := gin.Default()
+	// Make a function to be used at the templating
+	router.SetFuncMap(template.FuncMap{
+		"upper": strings.ToUpper,
+	})
+
+	// load static files at the assets such as CSS
+	router.Static("/assets", "./assets")
+	// Load the template files such as html
+	router.LoadHTMLGlob("templates/*.html")
+
+	// To reduce warning about not safe proxies or setting the value
+	router.SetTrustedProxies(nil)
+	// Render the index.html at the route of '/'
+	router.GET("/", func(c *gin.Context) {
+		c.HTML(http.StatusOK, "landing.html", gin.H{
+			"content": "This is an index page...",
+		})
+	})
+	// Render the register page
+	router.GET("/register", func(c *gin.Context) {
+		c.HTML(http.StatusOK, "register.html", gin.H{
+			"content": "This is an index page...",
+		})
+	})
+	router.Run("localhost:8080")
 }
