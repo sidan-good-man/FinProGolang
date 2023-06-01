@@ -1,26 +1,24 @@
 {{ template "top" . }}
   <body id="first_intro">
-        <div>
-          <div class="card kartuLogin">
-            <div class="card-body">
-              <form method="post"th:action="/login">
-                <h4>Email</h4>
-                <input type="email"class="form-control"id="username_form_login"name="email"><br>
-                <h4>Password</h4>
-                <input type="password"class="form-control"id="password_form_login"name="password">
-                <h8><a href="/lupa_pass">lupa password</a></h8>
-                <br><br>
-                <button type="submit" class="btn btn-outline-primary"id="buttonLogin">Login</button>
-                <span>
-                  <div class="alert alert-danger" role="alert">
-                    A simple danger alert—check it out!
-                  </div>
-                </span>
-              </form>
-              <br><br>
-              <h5>Belum punya akun daftar yukkzzz <br> <a href="/register">daftar disini</a></h5>
+    <div class="card kartuLogin">
+      <div class="card-body">
+        <form method="post"th:action="/login">
+          <h4>Email</h4>
+          <input type="email"class="form-control"id="username_form_login"name="email"><br>
+          <h4>Password</h4>
+          <input type="password"class="form-control"id="password_form_login"name="password">
+          <h8><a href="/lupa_pass">lupa password</a></h8>
+          <br><br>
+          <button type="submit" class="btn btn-outline-primary"id="kanan">Login</button>
+          <!-- <span>
+            <div class="alert alert-danger" role="alert">
+              A simple danger alert—check it out!
             </div>
-          </div>
-        </div>
-    </body>
+          </span> -->
+        </form>
+        <br><br>
+        <h5>Belum punya akun daftar yukkzzz <br> <a href="/register">daftar disini</a></h5>
+      </div>
+    </div>
+  </body>
 {{ template "bottom" . }}
