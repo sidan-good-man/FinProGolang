@@ -53,5 +53,11 @@ func main() {
 			"content": "This is an index page...",
 		})
 	})
+	// render view ticket
+	router.GET("/viewticket", func(c *gin.Context) {
+		c.HTML(http.StatusOK, "ticketview.html", gin.H{
+			"content": "This is an index page...",
+		})
+	})
 	router.Run("localhost:8080")
 }
