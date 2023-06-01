@@ -90,5 +90,10 @@ func main() {
 			"content": "This is an index page...",
 		})
 	})
+	router.GET("/mybooking", func(c *gin.Context) {
+		c.HTML(http.StatusOK, "mybooking.html", gin.H{
+			"content": "This is an index page...",
+		})
+	})
 	router.Run("localhost:8080")
 }
