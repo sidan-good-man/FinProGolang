@@ -78,6 +78,7 @@ func main() {
 	//Render the customer booking ticket page
 	router.GET("/buyticket/:param1/:param2", func(c *gin.Context) {
 		c.HTML(http.StatusOK, "custBook.html", gin.H{})
+	})
 	// render view ticket
 	router.GET("/viewticket", func(c *gin.Context) {
 		c.HTML(http.StatusOK, "ticketview.html", gin.H{
