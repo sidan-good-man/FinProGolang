@@ -87,7 +87,7 @@ func Delete_user(id int) {
 
 func SelectAllTiket() []User {
 	db := connectdb()
-	result, err := db.Query("SELECT * FROM user")
+	result, err := db.Query("SELECT * FROM userdata")
 
 	checkerr(err)
 	var userArray []User
@@ -108,7 +108,7 @@ func SelectAllTiket() []User {
 
 func SelectATiket(id int) []User {
 	db := connectdb()
-	result, err := db.Query("SELECT * FROM user")
+	result, err := db.Query("SELECT * FROM userdata")
 
 	checkerr(err)
 	var userArray []User
