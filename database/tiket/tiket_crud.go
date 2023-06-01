@@ -1,0 +1,135 @@
+package tiket
+
+import (
+	"database/sql"
+	"fmt"
+
+	_ "github.com/go-sql-driver/mysql"
+)
+
+type Tiket struct {
+	ID      int    `json:"id"`
+	Jenis   int    `json:"jenis"`
+	Awal    string `json:"awal"`
+	Tujuan  string `json:"tujuan"`
+	Jam     string `json:"jam"`
+	Harga   int    `json:"harga"`
+	Stok    int    `json:"stok_tiket"`
+	Wifi    bool   `json:"wifi"`
+	Meal    bool   `json:"meal"`
+	Baggage bool   `json:"baggage"`
+}
+
+func checkerr(err error) {
+	if err != nil {
+		panic(err.Error())
+	} else {
+		//
+	}
+}
+
+func connectdb() sql.DB {
+	db, err := sql.Open("mysql", "root:@tcp(127.0.0.1:3306)/db_sidintravel")
+
+	if err != nil {
+		panic(err.Error())
+	}
+
+	checkerr(err)
+	defer db.Close()
+	return *db
+}
+
+func Insert_ticket(id, jenis, harga, stok_tiket int, awal, tujuan, jam string, wifi, meal, baggage bool) {
+
+	db := connectdb()
+
+	insert, err := db.Prepare("INSERT INTO tiket_data (id, jenis, awal, tujuan, jam, harga, stok_tiket, wifi, meal, baggage) VALUES (?,?,?,?,?,?,?,?,?,?)")
+	checkerr(err)
+
+	respon, err := insert.Exec(id, jenis, harga, stok_tiket, awal, tujuan, jam, wifi, meal, baggage)
+	checkerr(err)
+
+	insertedid, err := respon.LastInsertId()
+	checkerr(err)
+	fmt.Print(insertedid)
+
+	insert.Close()
+}
+
+func Update_ticket(id, jenis, harga, stok_tiket int, awal, tujuan, jam string, wifi, meal, baggage bool) {
+	db := connectdb()
+
+	update, err := db.Prepare("UPDATE tiket_data SET jenis = ?, awal = ?, tujuan = ?, jam = ?, harga = ?, stok_tiket = ?, wifi = ?, meal = ?, baggage = ?) WHERE id = ?")
+	checkerr(err)
+
+	respon, err := update.Exec(jenis, harga, stok_tiket, awal, tujuan, jam, wifi, meal, baggage, id)
+	checkerr(err)
+
+	updatedid, err := respon.RowsAffected()
+	checkerr(err)
+	fmt.Print("Ticket Updated on ", updatedid)
+
+	update.Close()
+}
+
+func Delete_ticket(id int) {
+
+	db := connectdb()
+
+	del, err := db.Prepare("DELETE FROM tiket_data WHERE id=?")
+	checkerr(err)
+
+	respon, err := del.Exec(id)
+	checkerr(err)
+
+	deletedid, err := respon.RowsAffected()
+	checkerr(err)
+
+	fmt.Print("Ticket Deleted on ", deletedid)
+	del.Close()
+}
+
+func SelectAllTiket() []Tiket {
+	db := connectdb()
+	result, err := db.Query("SELECT * FROM tiket_data")
+
+	checkerr(err)
+	var tiketArray []Tiket
+	var tiketData = Tiket{}
+
+	for result.Next() {
+		err := result.Scan(&tiketData.ID, &tiketData.Jenis, &tiketData.Awal, &tiketData.Tujuan, &tiketData.Jam, &tiketData.Harga, &tiketData.Stok, &tiketData.Wifi, &tiketData.Meal, &tiketData.Baggage)
+		checkerr(err)
+		tiketArray = append(tiketArray, Tiket{ID: tiketData.ID, Jenis: tiketData.Jenis, Tujuan: tiketData.Tujuan, Jam: tiketData.Jam, Harga: tiketData.Harga, Stok: tiketData.Stok, Wifi: tiketData.Wifi, Meal: tiketData.Meal, Baggage: tiketData.Baggage})
+	}
+	// fmt.Print(len(tiketArray))
+	// for i := 0; i < len(tiketArray); i++ {
+	// 	fmt.Println(tiketArray[i])
+	// }
+
+	return tiketArray
+}
+
+func SelectATiket(id int) []Tiket {
+	db := connectdb()
+	result, err := db.Query("SELECT * FROM tiket_data")
+
+	checkerr(err)
+	var tiketArray []Tiket
+	var tiketData = Tiket{}
+
+	for result.Next() {
+		err := result.Scan(&tiketData.ID, &tiketData.Jenis, &tiketData.Awal, &tiketData.Tujuan, &tiketData.Jam, &tiketData.Harga, &tiketData.Stok, &tiketData.Wifi, &tiketData.Meal, &tiketData.Baggage)
+		checkerr(err)
+		if tiketData.ID == id {
+			tiketArray = append(tiketArray, Tiket{ID: tiketData.ID, Jenis: tiketData.Jenis, Tujuan: tiketData.Tujuan, Jam: tiketData.Jam, Harga: tiketData.Harga, Stok: tiketData.Stok, Wifi: tiketData.Wifi, Meal: tiketData.Meal, Baggage: tiketData.Baggage})
+		}
+	}
+	// fmt.Print(len(tiketArray))
+	// for i := 0; i < len(tiketArray); i++ {
+	// 	fmt.Println(tiketArray[i])
+	// }
+
+	return tiketArray
+}
