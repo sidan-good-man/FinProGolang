@@ -41,5 +41,11 @@ func main() {
 			"content": "This is an index page...",
 		})
 	})
+	// Render the Home page
+	router.GET("/home", func(c *gin.Context) {
+		c.HTML(http.StatusOK, "home.html", gin.H{
+			"content": "This is an index page...",
+		})
+	})
 	router.Run("localhost:8080")
 }
