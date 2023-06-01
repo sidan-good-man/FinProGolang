@@ -40,6 +40,7 @@
     width: 100%;
     height: 100%;
 }
+
 #register_intro{
     background-image:  url('/assets/blur.jpg');
     background-attachment:fixed;
@@ -49,15 +50,17 @@
     width: 100%;
     height: 100%;
 }
-#buttonLogin{
-    margin-left: 23.5rem;
-}
 #buttonRegister{
     margin-left: 22.5rem;
 }
 .kartuLogin{
     width: 30rem;
     height: 37rem;
+    margin-left: 35rem;
+}
+.kartuLupa{
+    width: 30rem;
+    height: 25rem;
     margin-left: 35rem;
 }
 #Logoutatuh{
@@ -94,4 +97,7 @@
 
 #kanan{
     float:right;
+}
+#kiri{
+    float:left;
 }
