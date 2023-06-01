@@ -25,9 +25,7 @@ func main() {
 	router.SetTrustedProxies(nil)
 	// Render the index.html at the route of '/'
 	router.GET("/", func(c *gin.Context) {
-		c.HTML(http.StatusOK, "landing.html", gin.H{
-			"content": "This is an index page...",
-		})
+		c.HTML(http.StatusOK, "landing.html", gin.H{})
 	})
 	// Render the register page
 	router.GET("/register", func(c *gin.Context) {
@@ -38,7 +36,7 @@ func main() {
 	// Render the login page
 	router.GET("/login", func(c *gin.Context) {
 		c.HTML(http.StatusOK, "login.html", gin.H{
-			"content": "This is an index page...",
+			"error": "Invalid Credential",
 		})
 	})
 	// Render the Home page
@@ -49,8 +47,16 @@ func main() {
 	})
 	// Render the About_us page
 	router.GET("/about_us", func(c *gin.Context) {
-		c.HTML(http.StatusOK, "about_us.html", gin.H{
-			"content": "This is an index page...",
+		c.HTML(http.StatusOK, "about_us.html", gin.H{})
+	})
+	// Render the reg_success page
+	router.GET("/reg_success", func(c *gin.Context) {
+		c.HTML(http.StatusOK, "reg_success.html", gin.H{})
+	})
+	// Render the Admin Login page
+	router.GET("/adminLogin", func(c *gin.Context) {
+		c.HTML(http.StatusOK, "adminLogin.html", gin.H{
+			"error": "Invalid Password",
 		})
 	})
 	router.Run("localhost:8080")
