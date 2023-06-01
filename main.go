@@ -54,10 +54,30 @@ func main() {
 		c.HTML(http.StatusOK, "reg_success.html", gin.H{})
 	})
 	// Render the Admin Login page
-	router.GET("/adminLogin", func(c *gin.Context) {
+	router.GET("/Admin", func(c *gin.Context) {
 		c.HTML(http.StatusOK, "adminLogin.html", gin.H{
 			"error": "Invalid Password",
 		})
+	})
+	//Render the admin add menu
+	router.GET("/Admin/addMenu", func(c *gin.Context) {
+		c.HTML(http.StatusOK, "adminAddmenu.html", gin.H{})
+	})
+	//Render the admin delete menu
+	router.GET("/Admin/deleteMenu", func(c *gin.Context) {
+		c.HTML(http.StatusOK, "adminDeletemenu.html", gin.H{})
+	})
+	//Render the admin update menu
+	router.GET("/Admin/updateMenu", func(c *gin.Context) {
+		c.HTML(http.StatusOK, "adminUpdatemenu.html", gin.H{})
+	})
+	//Render the admin add ticket form
+	router.GET("/Admin/addMenu/addTicket", func(c *gin.Context) {
+		c.HTML(http.StatusOK, "addTicket.html", gin.H{})
+	})
+	//Render the customer booking ticket page
+	router.GET("/buyticket/:param1/:param2", func(c *gin.Context) {
+		c.HTML(http.StatusOK, "custBook.html", gin.H{})
 	})
 	router.Run("localhost:8080")
 }
