@@ -1,0 +1,17 @@
+{{ template "top" . }}
+  <body id="first_intro">
+        <div>
+          <div class="card kartuLupa">
+            <div class="card-body pd-3 mt-3">
+              <form method="post"th:action="/login">
+                <h4 class="p-1">Email</h4>
+                <input type="email"class="form-control"id="username_form_login"name="email"><br>
+                <br><br>
+                <button type="submit" class="btn btn-outline-primary"id="kanan">Check</button>
+                <a href="/login" class="btn btn-outline-primary">Back</a>
+            </form>
+            </div>
+          </div>
+        </div>
+    </body>
+{{ template "bottom" . }}

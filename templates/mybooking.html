@@ -1,0 +1,28 @@
+{{ template "top" . }}
+<body>
+    <div layout:fragment="content">
+        <div k th:each="ticket : ${tickets}">
+        <a>
+            <div class="card-body buatbasket shadow p-3 mb-5 bg-body rounded">
+                <div class="row">
+                    <div class="col-6">
+                        <h5 style="margin-bottom:1rem;">Awal: <span>Malang</span></h5>
+                        <h5 style="margin-bottom:1rem;">Tujuan: <span>Yogyakarta</span></h5>
+                        <h6 style="margin-bottom:1rem;">Tanggal: <span >Jam: 16:30</span></h6>
+                    </div>
+                    <div class="col" >
+                        <div id="kanan">
+                            <h3 class="card-title">Pahala Kencana</h3>
+                            <div class="container p-3">
+                                <img src="assets\logo_with_tulisan.png" style="max-width:200px;" alt="">
+                            </div>
+                            <h4 style="margin-bottom:1rem;">Harga: <span>Rp410.000.000</span></h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </a>
+    </div>
+    </div>
+</body>
+{{ template "bottom" . }}
