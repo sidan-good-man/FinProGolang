@@ -85,5 +85,18 @@ func main() {
 			"content": "This is an index page...",
 		})
 	})
+	router.GET("/Admin/addMenu/deleteTicket", func(c *gin.Context) {
+		c.HTML(http.StatusOK, "deleteTicket.html", gin.H{})
+	})
+	router.GET("/lupa_pass", func(c *gin.Context) {
+		c.HTML(http.StatusOK, "lupa_pass.html", gin.H{
+			"content": "This is an index page...",
+		})
+	})
+	router.GET("/mybooking", func(c *gin.Context) {
+		c.HTML(http.StatusOK, "mybooking.html", gin.H{
+			"content": "This is an index page...",
+		})
+	})
 	router.Run("localhost:8080")
 }
