@@ -4,6 +4,7 @@ import (
 	"html/template"
 	"net/http"
 	"strings"
+	"tiket"
 
 	"github.com/gin-gonic/gin"
 )
@@ -97,6 +98,9 @@ func main() {
 		c.HTML(http.StatusOK, "mybooking.html", gin.H{
 			"content": "This is an index page...",
 		})
+	})
+	router.GET("/AllTiket", func(c *gin.Context) {
+		tiket.SelectAllTiket()
 	})
 	router.Run("localhost:8080")
 }
