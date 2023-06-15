@@ -33,6 +33,20 @@ type JoinTiket struct {
 	Nama     string `json:"nama"`
 	Maskapai string `json:"maskapai"`
 }
+type Maskapai struct {
+	ID       int    `json:"id"`
+	Maskapai string `json:"Masakapai"`
+}
+
+type JenisTransportasi struct {
+	ID              int    `json:"id"`
+	Nama            string `json:"Nama"`
+	ForeignMaskapai int    `json:"maskapai"`
+}
+
+type SuccessMessage struct {
+	Message string `json:"Message"`
+}
 
 func checkerr(err error) {
 	if err != nil {
@@ -73,8 +87,7 @@ func Insert_ticket(jenis, harga, stok_tiket int, awal, tujuan, jam string, wifi,
 
 func Insert_maskapai(nama string) {
 	db := connectdb()
-
-	insert, err := db.Prepare("INSERT INTO maskapai (nama) VALUES (?)")
+	insert, err := db.Prepare("INSERT INTO maskapai (maskapai) VALUES (?)")
 	checkerr(err)
 
 	respon, err := insert.Exec(nama)
@@ -134,11 +147,39 @@ func Update_maskapai(id int, nama string) {
 
 	update.Close()
 }
+func GetMaskapai(namaMaskapai string) Maskapai {
+	db := connectdb()
+	result, err := db.Query("SELECT * FROM maskapai Where maskapai = ?", namaMaskapai)
+	checkerr(err)
+	defer result.Close()
+	var maskapaiData = Maskapai{}
 
+	for result.Next() {
+		err := result.Scan(&maskapaiData.ID, &maskapaiData.Maskapai)
+		checkerr(err)
+	}
+	return maskapaiData
+}
+func GetJenis(namaJenis string, ForeignIdMaskapai int) JenisTransportasi {
+	db := connectdb()
+	result, err := db.Query("SELECT * FROM maskapai Where maskapai = ? AND nama = ?", ForeignIdMaskapai, namaJenis)
+	checkerr(err)
+	defer result.Close()
+	var JenisTransportasiData = JenisTransportasi{}
+
+	for result.Next() {
+		err := result.Scan(&JenisTransportasiData.ID, &JenisTransportasiData.Nama, &JenisTransportasiData.ForeignMaskapai)
+		checkerr(err)
+	}
+	return JenisTransportasiData
+}
+func UpdateStockTiket(idTiket int) {
+
+}
 func Update_jenistransportasi(id, maskapai int, nama string) {
 	db := connectdb()
 
-	update, err := db.Prepare("UPDATE jenis_transportasi SET nama = ?, maskapai = ?) WHERE id = ?")
+	update, err := db.Prepare("UPDATE jenis_transportasi SET (nama = ?, maskapai = ?) WHERE id = ?")
 	checkerr(err)
 
 	respon, err := update.Exec(nama, maskapai, id)

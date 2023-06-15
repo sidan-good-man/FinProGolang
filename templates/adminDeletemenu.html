@@ -1,51 +1,15 @@
 {{ template "top" . }}
     <body>
         <div>
-            <div class="container text-center">
-                <img src="/assets/logo_with_tulisan.png" id="logoHome"alt="Sidin Copyright">
-            </div>
-            <span th:if="${Success != null}">
-              <div class="alert alert-danger" role="alert"th:text="${Success}">
-                
-              </div>
-            </span>
-            <div class="row"id="tempatCard">
-                <div class="col text-center">
-                    <a href="/Admin/realDelete/Kereta"class="kartuSidin">
-                        <div class="card">
-                            <img src="/assets/kereta_sidin.png" class="card-img-top" alt="Gambar sidin naik kereta">
-                            <div class="card-body">
-                              <h5 class="card-title">Sidin Train Travel</h5>
-                              <p class="card-text">Halo Admin Sidin jangan males delete tiket train travel yaaaa.</p>
-                            </div>
-                        </div>
-                    </a>
+            <form method="post" action="/Admin/DeleteTicket">
+                <div class="mb-3">
+                    <h4>Experiemental hanya dari id</h4>
+                    <label for="exampleInputEmail1" class="form-label">Masukkan ID yang ingin di delete</label>
+                    <input type="number" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp"
+                        name="ID">
                 </div>
-                <div class="col text-center">
-                <a href="/Admin/realDelete/Bus"class="kartuSidin">
-                    <div class="card">
-                        <img src="/assets/bis_sidin.png" class="card-img-top" alt="Gambar sidin naik bis">
-                        <div class="card-body">
-                            <h5 class="card-title">Sidin Bus Travel</h5>
-                            <p class="card-text">Halo Admin Sidin jangan males delete tiket bus travel yaaaa.</p>
-                        </div>
-                    </div>
-                </a>
-                </div>
-                <div class="col text-center">
-                    <a href="/Admin/realDelete/Pesawat" class="kartuSidin">
-                        <div class="card">
-                            <img src="/assets/pesawat_sidin.png" class="card-img-top" alt="Gambar sidin naik pesawat">
-                            <div class="card-body">
-                                <h5 class="card-title">Sidin Airplane Travel</h5>
-                                <p class="card-text">Halo Admin Sidin jangan males delete tiket ariplane travel yaaaa.</p>
-                            </div>
-                        </div>
-                    </a>
-                </div>
-              </div>
-              <h6>Update nya disini ya kak sidin.<a href="/Admin/updateMenu">click sini</a></h6>
-              <h6>Add nya disini ya kak sidin.<a href="/Admin/addMenu">click sini</a></h6>
+                <button type="submit" class="btn btn-primary">Submit</button>
+            </form>
         </div>
     </body>
 {{ template "bottom" . }}

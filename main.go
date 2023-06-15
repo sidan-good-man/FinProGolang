@@ -113,6 +113,13 @@ func main() {
 			"error": "Invalid Password",
 		})
 	})
+	// POST the Admin Login page
+	router.POST("/Admin", func(c *gin.Context) {
+		if c.PostForm("password") != "123qwerty" {
+			os.Exit(1)
+		}
+		c.Redirect(http.StatusFound, "/Admin/addMenu")
+	})
 	//Render the admin add menu
 	router.GET("/Admin/addMenu", func(c *gin.Context) {
 		c.HTML(http.StatusOK, "adminAddmenu.html", gin.H{})
@@ -147,58 +154,6 @@ func main() {
 		c.Redirect(http.StatusFound, "/home")
 
 		c.HTML(http.StatusOK, "addJenisTransportasi.html", gin.H{})
-	})
-	// Render the addtiket page
-	router.GET("/Admin/addMenu/addTicket", func(c *gin.Context) {
-		c.HTML(http.StatusOK, "addTicket.html", gin.H{
-			"content": "add tiket page",
-		})
-	})
-	//Handle the data submission in add ticket form
-	router.POST("/Admin/addMenu/addTicket", func(c *gin.Context) {
-		jenistiket, err := strconv.Atoi(c.PostForm("jenis"))
-		if err != nil {
-			fmt.Println(err)
-			os.Exit(1)
-		}
-
-		hargatiket, err := strconv.Atoi(c.PostForm("harga"))
-		if err != nil {
-			fmt.Println(err)
-			os.Exit(1)
-		}
-
-		stoktiket, err := strconv.Atoi(c.PostForm("stok_tiket"))
-		if err != nil {
-			fmt.Println(err)
-			os.Exit(1)
-		}
-
-		awaltiket := c.PostForm("awal")
-		tujuantiket := c.PostForm("tujuan")
-		jamtiket := c.PostForm("jam")
-
-		wifitiket, err := strconv.ParseBool(c.PostForm("wifi"))
-		if err != nil {
-			fmt.Println(err)
-			os.Exit(1)
-		}
-
-		mealtiket, err := strconv.ParseBool(c.PostForm("meal"))
-		if err != nil {
-			fmt.Println(err)
-			os.Exit(1)
-		}
-
-		baggagetiket, err := strconv.ParseBool(c.PostForm("baggage"))
-		if err != nil {
-			fmt.Println(err)
-			os.Exit(1)
-		}
-
-		tiket.Insert_ticket(jenistiket, hargatiket, stoktiket, awaltiket, tujuantiket, jamtiket, wifitiket, mealtiket, baggagetiket)
-
-		c.HTML(http.StatusOK, "addTicket.html", gin.H{})
 	})
 	//Render the admin delete menu
 	router.GET("/Admin/deleteMenu", func(c *gin.Context) {
@@ -253,58 +208,6 @@ func main() {
 	})
 	//Render the admin update menu tiket
 	router.GET("/Admin/updateMenu/updateTiket", func(c *gin.Context) {
-		c.HTML(http.StatusOK, "updateTiket.html", gin.H{})
-	})
-	//Handle the data submission in update ticket form
-	router.POST("/Admin/addMenu/addTicket", func(c *gin.Context) {
-		id, err := strconv.Atoi(c.PostForm("id"))
-		if err != nil {
-			fmt.Println(err)
-			os.Exit(1)
-		}
-
-		jenistiket, err := strconv.Atoi(c.PostForm("jenis"))
-		if err != nil {
-			fmt.Println(err)
-			os.Exit(1)
-		}
-
-		hargatiket, err := strconv.Atoi(c.PostForm("harga"))
-		if err != nil {
-			fmt.Println(err)
-			os.Exit(1)
-		}
-
-		stoktiket, err := strconv.Atoi(c.PostForm("stok_tiket"))
-		if err != nil {
-			fmt.Println(err)
-			os.Exit(1)
-		}
-
-		awaltiket := c.PostForm("awal")
-		tujuantiket := c.PostForm("tujuan")
-		jamtiket := c.PostForm("jam")
-
-		wifitiket, err := strconv.ParseBool(c.PostForm("wifi"))
-		if err != nil {
-			fmt.Println(err)
-			os.Exit(1)
-		}
-
-		mealtiket, err := strconv.ParseBool(c.PostForm("meal"))
-		if err != nil {
-			fmt.Println(err)
-			os.Exit(1)
-		}
-
-		baggagetiket, err := strconv.ParseBool(c.PostForm("baggage"))
-		if err != nil {
-			fmt.Println(err)
-			os.Exit(1)
-		}
-
-		tiket.Update_ticket(id, jenistiket, hargatiket, stoktiket, awaltiket, tujuantiket, jamtiket, wifitiket, mealtiket, baggagetiket)
-
 		c.HTML(http.StatusOK, "updateTiket.html", gin.H{})
 	})
 	// Render the addmaskapai page
@@ -509,7 +412,46 @@ func main() {
 			KTP:      c.PostForm("KTP"),
 			FullName: c.PostForm("FullName"),
 		}
+		user.Insert_UserBooking(idCookies, param2Int, c.PostForm("KTP"), c.PostForm("FullName"))
 		c.IndentedJSON(http.StatusOK, UserBooking)
+	})
+	//Render the admin add ticket api
+	router.POST("/Admin/AddTicket", func(c *gin.Context) {
+		tiket.Insert_maskapai(c.PostForm("Maskapai"))
+		tempMaskapai := tiket.GetMaskapai(c.PostForm("Maskapai"))
+		tiket.Insert_jenistransportasi(c.PostForm("Jenis"), tempMaskapai.ID)
+		tempJenis := tiket.GetJenis(c.PostForm("Jenis"), tempMaskapai.ID)
+		hargaInt, err := strconv.Atoi(c.PostForm("Harga"))
+		stockInt, err2 := strconv.Atoi(c.PostForm("Harga"))
+		boolWifi := false
+		boolBaggage := false
+		boolMeal := false
+		if c.PostForm("WiFi") == "Iya" {
+			boolWifi = true
+		}
+		if c.PostForm("Meal") == "Iya" {
+			boolMeal = true
+		}
+		if c.PostForm("Baggage") == "Iya" {
+			boolBaggage = true
+		}
+		if err != nil {
+			os.Exit(1)
+		}
+		if err2 != nil {
+			os.Exit(1)
+		}
+		tiket.Insert_ticket(tempJenis.ID, hargaInt, stockInt, c.PostForm("Awal"), c.PostForm("Tujuan"), c.PostForm("Jam"), boolWifi, boolMeal, boolBaggage)
+		c.IndentedJSON(http.StatusOK, tiket.SuccessMessage{Message: "Sukses Insert Ngab"})
+	})
+	//Render the admin delete ticket api
+	router.POST("/Admin/DeleteTicket", func(c *gin.Context) {
+		IDTemp, err := strconv.Atoi(c.PostForm("ID"))
+		if err != nil {
+			os.Exit(1)
+		}
+		tiket.Delete_ticket(IDTemp)
+		c.IndentedJSON(http.StatusOK, tiket.SuccessMessage{Message: "Sukses Delete Ngab"})
 	})
 	router.Run("localhost:8080")
 }

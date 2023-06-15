@@ -57,14 +57,14 @@ func Insert_user(username, email, password string, isAdmin bool) {
 
 	insert.Close()
 }
-func Insert_UserBooking(User_ID, Tiket_ID, KTP string, FullName string) {
+func Insert_UserBooking(User_ID int, Tiket_ID int, KTP string, FullName string) {
 
 	db := connectdb()
 
 	insert, err := db.Prepare("INSERT INTO usertiket (user_id, tiket_id, KTP, FullName) VALUES (?,?,?,?)")
 	checkerr(err)
 
-	respon, err := insert.Exec(username, email, password, isAdmin)
+	respon, err := insert.Exec(User_ID, Tiket_ID, KTP, FullName)
 	checkerr(err)
 
 	insertedid, err := respon.LastInsertId()
