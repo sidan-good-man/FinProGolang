@@ -114,6 +114,9 @@ func main() {
 			"error": "Invalid Password",
 		})
 	})
+
+	//								ADD MENU API
+
 	//Render the admin add menu
 	router.GET("/Admin/addMenu", func(c *gin.Context) {
 		c.HTML(http.StatusOK, "adminAddmenu.html", gin.H{})
@@ -201,10 +204,70 @@ func main() {
 
 		c.HTML(http.StatusOK, "addTicket.html", gin.H{})
 	})
+
+	//								DELETE MENU API
+
 	//Render the admin delete menu
 	router.GET("/Admin/deleteMenu", func(c *gin.Context) {
 		c.HTML(http.StatusOK, "adminDeletemenu.html", gin.H{})
 	})
+	//Render the admin delete menu maskapai
+	router.GET("/Admin/deleteMenu/deleteMaskapai", func(c *gin.Context) {
+		c.HTML(http.StatusOK, "deleteMaskapai.html", gin.H{})
+	})
+	//Handle the data submission in delete maskapai form
+	router.POST("/Admin/deleteMenu/deleteMaskapai", func(c *gin.Context) {
+		id, err := strconv.Atoi(c.PostForm("id"))
+		if err != nil {
+			fmt.Println(err)
+			os.Exit(1)
+		}
+
+		tiket.Delete_maskapai(id)
+
+		c.Redirect(http.StatusFound, "/home")
+
+		c.HTML(http.StatusOK, "deleteMaskapai.html", gin.H{})
+	})
+	//Render the admin delete menu jenis transportasi
+	router.GET("/Admin/deleteMenu/deleteJenisTransportasi", func(c *gin.Context) {
+		c.HTML(http.StatusOK, "deleteJenisTransportasi.html", gin.H{})
+	})
+	//Handle the data submission in delete jenis transportasi form
+	router.POST("/Admin/deleteMenu/deleteJenisTransportasi", func(c *gin.Context) {
+		id, err := strconv.Atoi(c.PostForm("id"))
+		if err != nil {
+			fmt.Println(err)
+			os.Exit(1)
+		}
+
+		tiket.Delete_jenisTransportasi(id)
+
+		c.Redirect(http.StatusFound, "/home")
+
+		c.HTML(http.StatusOK, "deleteJenisTransportasi.html", gin.H{})
+	})
+	//Render the admin delete menu tiket
+	router.GET("/Admin/deleteMenu/deleteTiket", func(c *gin.Context) {
+		c.HTML(http.StatusOK, "deleteTiket.html", gin.H{})
+	})
+	//Handle the data submission in delete tiket form
+	router.POST("/Admin/deleteMenu/deleteTiket", func(c *gin.Context) {
+		id, err := strconv.Atoi(c.PostForm("id"))
+		if err != nil {
+			fmt.Println(err)
+			os.Exit(1)
+		}
+
+		tiket.Delete_ticket(id)
+
+		c.Redirect(http.StatusFound, "/home")
+
+		c.HTML(http.StatusOK, "deleteTiket.html", gin.H{})
+	})
+
+	//								UPDATE MENU API
+
 	//Render the admin update menu
 	router.GET("/Admin/updateMenu", func(c *gin.Context) {
 		c.HTML(http.StatusOK, "adminUpdatemenu.html", gin.H{})
@@ -214,7 +277,7 @@ func main() {
 		c.HTML(http.StatusOK, "updateMaskapai.html", gin.H{})
 	})
 	//Handle the data submission in update maskapai form
-	router.POST("/Admin/addMenu/updateMaskapai", func(c *gin.Context) {
+	router.POST("/Admin/updateMenu/updateMaskapai", func(c *gin.Context) {
 		id, err := strconv.Atoi(c.PostForm("id"))
 		if err != nil {
 			fmt.Println(err)
@@ -233,7 +296,7 @@ func main() {
 		c.HTML(http.StatusOK, "updateJenisTransportasi.html", gin.H{})
 	})
 	//Handle the data submission in update jenis transportation form
-	router.POST("/Admin/addMenu/updateJenisTransportasi", func(c *gin.Context) {
+	router.POST("/Admin/updateMenu/updateJenisTransportasi", func(c *gin.Context) {
 		id, err := strconv.Atoi(c.PostForm("id"))
 		if err != nil {
 			fmt.Println(err)
@@ -257,7 +320,7 @@ func main() {
 		c.HTML(http.StatusOK, "updateTiket.html", gin.H{})
 	})
 	//Handle the data submission in update ticket form
-	router.POST("/Admin/addMenu/addTicket", func(c *gin.Context) {
+	router.POST("/Admin/updateMenu/updateTiket", func(c *gin.Context) {
 		id, err := strconv.Atoi(c.PostForm("id"))
 		if err != nil {
 			fmt.Println(err)
@@ -307,12 +370,6 @@ func main() {
 		tiket.Update_ticket(id, jenistiket, hargatiket, stoktiket, awaltiket, tujuantiket, jamtiket, wifitiket, mealtiket, baggagetiket)
 
 		c.HTML(http.StatusOK, "updateTiket.html", gin.H{})
-	})
-	// Render the addmaskapai page
-	router.GET("/Admin/addMenu/addMaskapai", func(c *gin.Context) {
-		c.HTML(http.StatusOK, "addMaskapai.html", gin.H{
-			"content": "add maskapai page",
-		})
 	})
 	//Render the customer booking ticket page
 	router.GET("/buyticket/:param1/:param2", func(c *gin.Context) {
@@ -414,9 +471,6 @@ func main() {
 			"tiketKendaraan": tiketKendaraan,
 			"JenisTiket":     JenisTiket,
 		})
-	})
-	router.GET("/Admin/addMenu/deleteTicket", func(c *gin.Context) {
-		c.HTML(http.StatusOK, "deleteTicket.html", gin.H{})
 	})
 	router.GET("/lupa_pass", func(c *gin.Context) {
 		c.HTML(http.StatusOK, "lupa_pass.html", gin.H{
