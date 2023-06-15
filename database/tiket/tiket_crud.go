@@ -209,6 +209,40 @@ func Delete_ticket(id int) {
 	del.Close()
 }
 
+func Delete_maskapai(id int) {
+
+	db := connectdb()
+
+	del, err := db.Prepare("DELETE FROM maskapai WHERE id=?")
+	checkerr(err)
+
+	respon, err := del.Exec(id)
+	checkerr(err)
+
+	deletedid, err := respon.RowsAffected()
+	checkerr(err)
+
+	fmt.Print("Ticket Deleted on ", deletedid)
+	del.Close()
+}
+
+func Delete_jenisTransportasi(id int) {
+
+	db := connectdb()
+
+	del, err := db.Prepare("DELETE FROM jenis_transportasi WHERE id=?")
+	checkerr(err)
+
+	respon, err := del.Exec(id)
+	checkerr(err)
+
+	deletedid, err := respon.RowsAffected()
+	checkerr(err)
+
+	fmt.Print("Ticket Deleted on ", deletedid)
+	del.Close()
+}
+
 func SelectAllTiket() []JoinTiket {
 	db := connectdb()
 	result, err := db.Query("SELECT tiket_data.id, tiket_data.jenis, tiket_data.awal, tiket_data.tujuan, tiket_data.jam, tiket_data.harga, tiket_data.stok_tiket, tiket_data.wifi, tiket_data.meal, tiket_data.bagagge, jenis_transportasi.nama, maskapai.maskapai FROM tiket_data JOIN jenis_transportasi ON jenis_transportasi.id = tiket_data.jenis JOIN maskapai ON maskapai.id = jenis_transportasi.maskapai")
