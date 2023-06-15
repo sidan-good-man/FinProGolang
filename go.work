@@ -1,6 +1,7 @@
 go 1.20
 
 use ./database/tiket
+
 use ./database/user
 
 use ../FinProGolang

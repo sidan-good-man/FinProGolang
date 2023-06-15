@@ -1,4 +1,4 @@
-package tiket
+package user
 
 import (
 	"database/sql"
@@ -35,14 +35,14 @@ func connectdb() sql.DB {
 	return *db
 }
 
-func Insert_user(id int, username, email, password string, isAdmin bool) {
+func Insert_user(username, email, password string, isAdmin bool) {
 
 	db := connectdb()
 
-	insert, err := db.Prepare("INSERT INTO userdata (id, username, email, password, isAdmin) VALUES (?,?,?,?,?)")
+	insert, err := db.Prepare("INSERT INTO userdata (username, email, password, isAdmin) VALUES (?,?,?,?)")
 	checkerr(err)
 
-	respon, err := insert.Exec(id, username, email, password, false)
+	respon, err := insert.Exec(username, email, password, isAdmin)
 	checkerr(err)
 
 	insertedid, err := respon.LastInsertId()
@@ -83,6 +83,20 @@ func Delete_user(id int) {
 
 	fmt.Print("Ticket Deleted on ", deletedid)
 	del.Close()
+}
+
+func GetUser(email string, password string) User {
+	db := connectdb()
+	result, err := db.Query("SELECT * FROM userdata Where email = ? AND password = ?", email, password)
+	checkerr(err)
+	defer result.Close()
+	var userData = User{}
+
+	for result.Next() {
+		err := result.Scan(&userData.ID, &userData.Username, &userData.Email, &userData.Password, &userData.ISAdmin)
+		checkerr(err)
+	}
+	return userData
 }
 
 func SelectAllTiket() []User {

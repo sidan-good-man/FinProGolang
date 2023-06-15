@@ -2,7 +2,7 @@
           <body id="register_intro">
             <div class="card kartuRegister">
               <div class="card-body">
-                <form method="post" th:action="/register">
+                <form method="post" action="/register">
                   <h4>Username</h4>
                   <input type="text" class="form-control" id="username_form_login" name="username"><br>
                   <h4>Email</h4>
@@ -10,11 +10,13 @@
                   <h4>Password</h4>
                   <input type="password" class="form-control" id="password_form_login" name="password"><br><br>
                   <button type="submit" class="btn btn-outline-primary" id="buttonRegister">Register</button>
-                  <!-- <span>
-                              <div class="alert alert-danger" role="alert">
-                                A simple danger alert—check it out!
-                              </div>
-                            </span> -->
+                  {{if .Error}}
+                  <span>
+                    <div class="alert alert-danger" role="alert">
+                      {{.Error}}
+                    </div>
+                  </span>
+                  {{end}}
                 </form>
                 <br><br>
                 <h5>Sudah punya akun login <a href="/login">aja disini</a></h5>

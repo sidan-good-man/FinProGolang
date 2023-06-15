@@ -19,6 +19,20 @@ type Tiket struct {
 	Meal    bool   `json:"meal"`
 	Baggage bool   `json:"baggage"`
 }
+type JoinTiket struct {
+	ID       int    `json:"id"`
+	Jenis    int    `json:"jenis"`
+	Awal     string `json:"awal"`
+	Tujuan   string `json:"tujuan"`
+	Jam      string `json:"jam"`
+	Harga    int    `json:"harga"`
+	Stok     int    `json:"stok_tiket"`
+	Wifi     bool   `json:"wifi"`
+	Meal     bool   `json:"meal"`
+	Baggage  bool   `json:"baggage"`
+	Nama     string `json:"nama"`
+	Maskapai string `json:"maskapai"`
+}
 
 func checkerr(err error) {
 	if err != nil {
@@ -90,18 +104,19 @@ func Delete_ticket(id int) {
 	del.Close()
 }
 
-func SelectAllTiket() []Tiket {
+func SelectAllTiket() []JoinTiket {
 	db := connectdb()
-	result, err := db.Query("SELECT * FROM tiket_data")
+	result, err := db.Query("SELECT tiket_data.id, tiket_data.jenis, tiket_data.awal, tiket_data.tujuan, tiket_data.jam, tiket_data.harga, tiket_data.stok_tiket, tiket_data.wifi, tiket_data.meal, tiket_data.bagagge, jenis_transportasi.nama, maskapai.maskapai FROM tiket_data JOIN jenis_transportasi ON jenis_transportasi.id = tiket_data.jenis JOIN maskapai ON maskapai.id = jenis_transportasi.maskapai")
 
 	checkerr(err)
-	var tiketArray []Tiket
-	var tiketData = Tiket{}
+	fmt.Println(result)
+	var tiketArray []JoinTiket
+	var tiketData = JoinTiket{}
 
 	for result.Next() {
-		err := result.Scan(&tiketData.ID, &tiketData.Jenis, &tiketData.Awal, &tiketData.Tujuan, &tiketData.Jam, &tiketData.Harga, &tiketData.Stok, &tiketData.Wifi, &tiketData.Meal, &tiketData.Baggage)
+		err := result.Scan(&tiketData.ID, &tiketData.Jenis, &tiketData.Awal, &tiketData.Tujuan, &tiketData.Jam, &tiketData.Harga, &tiketData.Stok, &tiketData.Wifi, &tiketData.Meal, &tiketData.Baggage, &tiketData.Nama, &tiketData.Maskapai)
 		checkerr(err)
-		tiketArray = append(tiketArray, Tiket{ID: tiketData.ID, Jenis: tiketData.Jenis, Tujuan: tiketData.Tujuan, Jam: tiketData.Jam, Harga: tiketData.Harga, Stok: tiketData.Stok, Wifi: tiketData.Wifi, Meal: tiketData.Meal, Baggage: tiketData.Baggage})
+		tiketArray = append(tiketArray, JoinTiket{ID: tiketData.ID, Jenis: tiketData.Jenis, Awal: tiketData.Awal, Tujuan: tiketData.Tujuan, Jam: tiketData.Jam, Harga: tiketData.Harga, Stok: tiketData.Stok, Wifi: tiketData.Wifi, Meal: tiketData.Meal, Baggage: tiketData.Baggage, Nama: tiketData.Nama, Maskapai: tiketData.Maskapai})
 	}
 	// fmt.Print(len(tiketArray))
 	// for i := 0; i < len(tiketArray); i++ {

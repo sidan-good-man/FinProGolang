@@ -1,35 +1,41 @@
 {{ template "top" . }}
 <body>
-    <div layout:fragment="content">
-        <div k th:each="ticket : ${tickets}">
-        <a>
+    <div>
+        <div>
+            <h6>See All</h6>
+            <form action="/AllTicket/{{.JenisTiket}}" method="POST">
+                <div class="input-group mb-3 container">
+                    <input type="text" class="form-control" placeholder="Deprature" aria-label="Username"
+                        aria-describedby="basic-addon1" name="Deprature">
+                    <input type="text" class="form-control" placeholder="Arrival" aria-label="Username" aria-describedby="basic-addon1"
+                        name="Arrival">
+                    <button type="submit" class="btn btn-outline-primary">Search</button>
+                </div>
+            </form>
+            {{range .tiketKendaraan}}
+        <a href="/buyticket/{{.JenisTiket}}">
             <div class="card-body buatbasket shadow p-3 mb-5 bg-body rounded">
                 <div class="row">
                     <div class="col-6">
-                        <h5 style="margin-bottom:1rem;">Awal: <span>Malang</span></h5>
-                        <h5 style="margin-bottom:1rem;">Tujuan: <span>Yogyakarta</span></h5>
-                        <h6 style="margin-bottom:1rem;">Tanggal: <span >Jam: 16:30</span></h6>
+                        <h5 style="margin-bottom:1rem;">Awal: <span>{{.Awal}}</span></h5>
+                        <h5 style="margin-bottom:1rem;">Tujuan: <span>{{.Tujuan}}</span></h5>
+                        <h6 style="margin-bottom:1rem;">Tanggal: <span > Jam: {{.Jam}}</span></h6>
+                        <h6 style="margin-bottom:1rem;">Stock: {{.Stok}}</h6>
                     </div>
                     <div class="col" >
                         <div id="kanan">
-                            <h3 class="card-title">Pahala Kencana</h3>
+                            <h3 class="card-title">{{.Maskapai}}</h3>
                             <div class="container p-3">
-                                <img src="assets\logo_with_tulisan.png" style="max-width:200px;" alt="">
+                                <img src="/assets/logo_with_tulisan.png" style="max-width:200px;" alt="">
                             </div>
-                            <h4 style="margin-bottom:1rem;">Harga: <span>Rp410.000.000</span></h4>
+                            <h4 style="margin-bottom:1rem;">Harga: <span>Rp{{.Harga}}</span></h4>
                         </div>
                     </div>
                 </div>
             </div>
         </a>
+        {{end}}
     </div>
     </div>
 </body>
 {{ template "bottom" . }}
-
-
- <!-- <h3 class="card-title"id="title"th:text="${ticket.maskapai}"></h3>
-                        <h5 style="margin-bottom:1rem;">Awal: <span th:text="${ticket.awal}"></span></h5>
-                        <h5 style="margin-bottom:1rem;">Tujuan: <span th:text="${ticket.tujuan}"></span></h5>
-                        <h6 style="margin-bottom:1rem;">Tanggal: <span th:text="${ticket.tanggal}"></span></h6>
-                        <h4 style="margin-bottom:1rem;">Harga: <span th:text="${ticket.harga}"></span></h4> -->
