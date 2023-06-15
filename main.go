@@ -76,9 +76,7 @@ func main() {
 	})
 	// Render the login page
 	router.GET("/login", func(c *gin.Context) {
-		c.HTML(http.StatusOK, "login.html", gin.H{
-			"Error": "Invalid Credential",
-		})
+		c.HTML(http.StatusOK, "login.html", gin.H{})
 	})
 	// Handle the data submission in login
 	router.POST("/login", func(c *gin.Context) {
@@ -96,6 +94,7 @@ func main() {
 	})
 	// Render the Home page
 	router.GET("/home", func(c *gin.Context) {
+		fmt.Print(idCookies)
 		c.HTML(http.StatusOK, "home.html", gin.H{
 			"content": "This is an index page...",
 		})
@@ -161,7 +160,9 @@ func main() {
 			}
 			fmt.Printf("API Response as struct %+v\n", TiketStruct)
 		}
-		c.HTML(http.StatusOK, "custBook.html", gin.H{})
+		fmt.Print("API Response as struct ", tiketKendaraan)
+		c.HTML(http.StatusOK, "custBook.html", gin.H{
+			"tiketKendaraan": tiketKendaraan})
 	})
 	// render view ticket
 	router.GET("/AllTicket/:param1", func(c *gin.Context) {
@@ -311,6 +312,20 @@ func main() {
 		}
 		c.IndentedJSON(http.StatusOK, tiketKendaraan)
 	})
-
+	// Rest API for buy ticket
+	router.POST("/BuyTicket/:param2", func(c *gin.Context) {
+		param2Int, err := strconv.Atoi(c.Param("param2"))
+		if err != nil {
+			fmt.Println(err)
+			os.Exit(1)
+		}
+		var UserBooking = user.UserBooking{
+			User_ID:  idCookies,
+			Tiket_ID: param2Int,
+			KTP:      c.PostForm("KTP"),
+			FullName: c.PostForm("FullName"),
+		}
+		c.IndentedJSON(http.StatusOK, UserBooking)
+	})
 	router.Run("localhost:8080")
 }

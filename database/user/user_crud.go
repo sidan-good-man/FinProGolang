@@ -14,6 +14,12 @@ type User struct {
 	Password string `json:"password"`
 	ISAdmin  bool   `json:"isAdmin"`
 }
+type UserBooking struct {
+	User_ID  int    `json:"User_ID"`
+	Tiket_ID int    `json:"Tiket_ID"`
+	KTP      string `json:"KTP"`
+	FullName string `json:"FullName"`
+}
 
 func checkerr(err error) {
 	if err != nil {
@@ -40,6 +46,22 @@ func Insert_user(username, email, password string, isAdmin bool) {
 	db := connectdb()
 
 	insert, err := db.Prepare("INSERT INTO userdata (username, email, password, isAdmin) VALUES (?,?,?,?)")
+	checkerr(err)
+
+	respon, err := insert.Exec(username, email, password, isAdmin)
+	checkerr(err)
+
+	insertedid, err := respon.LastInsertId()
+	checkerr(err)
+	fmt.Print(insertedid)
+
+	insert.Close()
+}
+func Insert_UserBooking(User_ID, Tiket_ID, KTP string, FullName string) {
+
+	db := connectdb()
+
+	insert, err := db.Prepare("INSERT INTO usertiket (user_id, tiket_id, KTP, FullName) VALUES (?,?,?,?)")
 	checkerr(err)
 
 	respon, err := insert.Exec(username, email, password, isAdmin)

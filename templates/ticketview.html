@@ -13,7 +13,7 @@
                 </div>
             </form>
             {{range .tiketKendaraan}}
-        <a href="/buyticket/{{.JenisTiket}}">
+        <a href="/buyticket/{{.Nama}}/{{.ID}}">
             <div class="card-body buatbasket shadow p-3 mb-5 bg-body rounded">
                 <div class="row">
                     <div class="col-6">
@@ -21,6 +21,21 @@
                         <h5 style="margin-bottom:1rem;">Tujuan: <span>{{.Tujuan}}</span></h5>
                         <h6 style="margin-bottom:1rem;">Tanggal: <span > Jam: {{.Jam}}</span></h6>
                         <h6 style="margin-bottom:1rem;">Stock: {{.Stok}}</h6>
+                        {{if .Baggage}}
+                        <img src="/assets/luggage.png"class="ukuranIcon">
+                        {{else}}
+                        <img src="/assets/no-bag.png" class="ukuranIcon">
+                        {{end}}
+                        {{if .Wifi}}
+                            <img src="/assets/wifi.png" class="ukuranIcon">
+                            {{else}}
+                            <img src="/assets/no-signal.png" class="ukuranIcon">
+                            {{end}}
+                            {{if .Meal}}
+                            <img src="/assets/dinner.png" class="ukuranIcon">
+                            {{else}}
+                            <img src="/assets/fasting.png" class="ukuranIcon">
+                            {{end}}
                     </div>
                     <div class="col" >
                         <div id="kanan">
