@@ -126,8 +126,14 @@ func main() {
 	router.GET("/Admin/updateMenu", func(c *gin.Context) {
 		c.HTML(http.StatusOK, "adminUpdatemenu.html", gin.H{})
 	})
-	//Render the admin add maskapai form
+	// Render the addmaskapai page
 	router.GET("/Admin/addMenu/addMaskapai", func(c *gin.Context) {
+		c.HTML(http.StatusOK, "addMaskapai.html", gin.H{
+			"content": "add maskapai page",
+		})
+	})
+	//Handle the data submission in add maskapai
+	router.POST("/Admin/addMenu/addMaskapai", func(c *gin.Context) {
 		nama := c.PostForm("nama")
 
 		tiket.Insert_maskapai(nama)
@@ -136,8 +142,14 @@ func main() {
 
 		c.HTML(http.StatusOK, "addMaskapai.html", gin.H{})
 	})
-	//Render the admin add jenis transportasi form
+	// Render the addjenistransportasi page
 	router.GET("/Admin/addMenu/addJenisTransportasi", func(c *gin.Context) {
+		c.HTML(http.StatusOK, "addJenisTransportasi.html", gin.H{
+			"content": "add transportasi page",
+		})
+	})
+	//Handle the data submission in jenis transportasi form
+	router.POST("/Admin/addMenu/addJenisTransportasi", func(c *gin.Context) {
 		nama := c.PostForm("nama")
 		maskapai, err := strconv.Atoi(c.PostForm("maskapai"))
 		if err != nil {
@@ -151,8 +163,14 @@ func main() {
 
 		c.HTML(http.StatusOK, "addMaskapai.html", gin.H{})
 	})
-	//Render the admin add ticket form
+	// Render the addtiket page
 	router.GET("/Admin/addMenu/addTicket", func(c *gin.Context) {
+		c.HTML(http.StatusOK, "addTicket.html", gin.H{
+			"content": "add tiket page",
+		})
+	})
+	//Handle the data submission in add ticket form
+	router.POST("/Admin/addMenu/addTicket", func(c *gin.Context) {
 		jenistiket, err := strconv.Atoi(c.PostForm("jenis"))
 		if err != nil {
 			fmt.Println(err)
