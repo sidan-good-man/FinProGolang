@@ -54,14 +54,14 @@ func connectdb() sql.DB {
 	return *db
 }
 
-func Insert_ticket(id, jenis, harga, stok_tiket int, awal, tujuan, jam string, wifi, meal, baggage bool) {
+func Insert_ticket(jenis, harga, stok_tiket int, awal, tujuan, jam string, wifi, meal, baggage bool) {
 
 	db := connectdb()
 
-	insert, err := db.Prepare("INSERT INTO tiket_data (id, jenis, awal, tujuan, jam, harga, stok_tiket, wifi, meal, baggage) VALUES (?,?,?,?,?,?,?,?,?,?)")
+	insert, err := db.Prepare("INSERT INTO tiket_data (jenis, awal, tujuan, jam, harga, stok_tiket, wifi, meal, baggage) VALUES (?,?,?,?,?,?,?,?,?)")
 	checkerr(err)
 
-	respon, err := insert.Exec(id, jenis, harga, stok_tiket, awal, tujuan, jam, wifi, meal, baggage)
+	respon, err := insert.Exec(jenis, harga, stok_tiket, awal, tujuan, jam, wifi, meal, baggage)
 	checkerr(err)
 
 	insertedid, err := respon.LastInsertId()

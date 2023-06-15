@@ -136,9 +136,64 @@ func main() {
 
 		c.HTML(http.StatusOK, "addMaskapai.html", gin.H{})
 	})
+	//Render the admin add jenis transportasi form
+	router.GET("/Admin/addMenu/addJenisTransportasi", func(c *gin.Context) {
+		nama := c.PostForm("nama")
+		maskapai, err := strconv.Atoi(c.PostForm("maskapai"))
+		if err != nil {
+			fmt.Println(err)
+			os.Exit(1)
+		}
+
+		tiket.Insert_jenistransportasi(nama, maskapai)
+
+		c.Redirect(http.StatusFound, "/home")
+
+		c.HTML(http.StatusOK, "addMaskapai.html", gin.H{})
+	})
 	//Render the admin add ticket form
 	router.GET("/Admin/addMenu/addTicket", func(c *gin.Context) {
-		JenisTiket := c.PostForm("jenis")
+		jenistiket, err := strconv.Atoi(c.PostForm("jenis"))
+		if err != nil {
+			fmt.Println(err)
+			os.Exit(1)
+		}
+
+		hargatiket, err := strconv.Atoi(c.PostForm("harga"))
+		if err != nil {
+			fmt.Println(err)
+			os.Exit(1)
+		}
+
+		stoktiket, err := strconv.Atoi(c.PostForm("stok_tiket"))
+		if err != nil {
+			fmt.Println(err)
+			os.Exit(1)
+		}
+
+		awaltiket := c.PostForm("awal")
+		tujuantiket := c.PostForm("tujuan")
+		jamtiket := c.PostForm("jam")
+
+		wifitiket, err := strconv.ParseBool(c.PostForm("wifi"))
+		if err != nil {
+			fmt.Println(err)
+			os.Exit(1)
+		}
+
+		mealtiket, err := strconv.ParseBool(c.PostForm("meal"))
+		if err != nil {
+			fmt.Println(err)
+			os.Exit(1)
+		}
+
+		baggagetiket, err := strconv.ParseBool(c.PostForm("baggage"))
+		if err != nil {
+			fmt.Println(err)
+			os.Exit(1)
+		}
+
+		tiket.Insert_ticket(jenistiket, hargatiket, stoktiket, awaltiket, tujuantiket, jamtiket, wifitiket, mealtiket, baggagetiket)
 
 		c.HTML(http.StatusOK, "addTicket.html", gin.H{})
 	})
