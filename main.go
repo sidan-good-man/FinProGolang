@@ -117,6 +117,89 @@ func main() {
 	router.GET("/Admin/addMenu", func(c *gin.Context) {
 		c.HTML(http.StatusOK, "adminAddmenu.html", gin.H{})
 	})
+	//Handle the data submission in add maskapai
+	router.POST("/Admin/addMenu/addMaskapai", func(c *gin.Context) {
+		nama := c.PostForm("nama")
+
+		tiket.Insert_maskapai(nama)
+
+		c.Redirect(http.StatusFound, "/home")
+
+		c.HTML(http.StatusOK, "addMaskapai.html", gin.H{})
+	})
+	// Render the addjenistransportasi page
+	router.GET("/Admin/addMenu/addJenisTransportasi", func(c *gin.Context) {
+		c.HTML(http.StatusOK, "addJenisTransportasi.html", gin.H{
+			"content": "add transportasi page",
+		})
+	})
+	//Handle the data submission in jenis transportasi form
+	router.POST("/Admin/addMenu/addJenisTransportasi", func(c *gin.Context) {
+		nama := c.PostForm("nama")
+		maskapai, err := strconv.Atoi(c.PostForm("maskapai"))
+		if err != nil {
+			fmt.Println(err)
+			os.Exit(1)
+		}
+
+		tiket.Insert_jenistransportasi(nama, maskapai)
+
+		c.Redirect(http.StatusFound, "/home")
+
+		c.HTML(http.StatusOK, "addJenisTransportasi.html", gin.H{})
+	})
+	// Render the addtiket page
+	router.GET("/Admin/addMenu/addTicket", func(c *gin.Context) {
+		c.HTML(http.StatusOK, "addTicket.html", gin.H{
+			"content": "add tiket page",
+		})
+	})
+	//Handle the data submission in add ticket form
+	router.POST("/Admin/addMenu/addTicket", func(c *gin.Context) {
+		jenistiket, err := strconv.Atoi(c.PostForm("jenis"))
+		if err != nil {
+			fmt.Println(err)
+			os.Exit(1)
+		}
+
+		hargatiket, err := strconv.Atoi(c.PostForm("harga"))
+		if err != nil {
+			fmt.Println(err)
+			os.Exit(1)
+		}
+
+		stoktiket, err := strconv.Atoi(c.PostForm("stok_tiket"))
+		if err != nil {
+			fmt.Println(err)
+			os.Exit(1)
+		}
+
+		awaltiket := c.PostForm("awal")
+		tujuantiket := c.PostForm("tujuan")
+		jamtiket := c.PostForm("jam")
+
+		wifitiket, err := strconv.ParseBool(c.PostForm("wifi"))
+		if err != nil {
+			fmt.Println(err)
+			os.Exit(1)
+		}
+
+		mealtiket, err := strconv.ParseBool(c.PostForm("meal"))
+		if err != nil {
+			fmt.Println(err)
+			os.Exit(1)
+		}
+
+		baggagetiket, err := strconv.ParseBool(c.PostForm("baggage"))
+		if err != nil {
+			fmt.Println(err)
+			os.Exit(1)
+		}
+
+		tiket.Insert_ticket(jenistiket, hargatiket, stoktiket, awaltiket, tujuantiket, jamtiket, wifitiket, mealtiket, baggagetiket)
+
+		c.HTML(http.StatusOK, "addTicket.html", gin.H{})
+	})
 	//Render the admin delete menu
 	router.GET("/Admin/deleteMenu", func(c *gin.Context) {
 		c.HTML(http.StatusOK, "adminDeletemenu.html", gin.H{})
@@ -125,9 +208,110 @@ func main() {
 	router.GET("/Admin/updateMenu", func(c *gin.Context) {
 		c.HTML(http.StatusOK, "adminUpdatemenu.html", gin.H{})
 	})
-	//Render the admin add ticket form
-	router.GET("/Admin/addMenu/addTicket", func(c *gin.Context) {
-		c.HTML(http.StatusOK, "addTicket.html", gin.H{})
+	//Render the admin update menu maskapai
+	router.GET("/Admin/updateMenu/updateMaskapai", func(c *gin.Context) {
+		c.HTML(http.StatusOK, "updateMaskapai.html", gin.H{})
+	})
+	//Handle the data submission in update maskapai form
+	router.POST("/Admin/addMenu/updateMaskapai", func(c *gin.Context) {
+		id, err := strconv.Atoi(c.PostForm("id"))
+		if err != nil {
+			fmt.Println(err)
+			os.Exit(1)
+		}
+		nama := c.PostForm("nama")
+
+		tiket.Update_maskapai(id, nama)
+
+		c.Redirect(http.StatusFound, "/home")
+
+		c.HTML(http.StatusOK, "updateMaskapai.html", gin.H{})
+	})
+	//Render the admin update menu jenis transportasi
+	router.GET("/Admin/updateMenu/updateJenisTransportasi", func(c *gin.Context) {
+		c.HTML(http.StatusOK, "updateJenisTransportasi.html", gin.H{})
+	})
+	//Handle the data submission in update jenis transportation form
+	router.POST("/Admin/addMenu/updateJenisTransportasi", func(c *gin.Context) {
+		id, err := strconv.Atoi(c.PostForm("id"))
+		if err != nil {
+			fmt.Println(err)
+			os.Exit(1)
+		}
+		maskapaiId, err := strconv.Atoi(c.PostForm("maskapai"))
+		if err != nil {
+			fmt.Println(err)
+			os.Exit(1)
+		}
+		nama := c.PostForm("nama")
+
+		tiket.Update_jenistransportasi(id, maskapaiId, nama)
+
+		c.Redirect(http.StatusFound, "/home")
+
+		c.HTML(http.StatusOK, "updateJenisTransportasi.html", gin.H{})
+	})
+	//Render the admin update menu tiket
+	router.GET("/Admin/updateMenu/updateTiket", func(c *gin.Context) {
+		c.HTML(http.StatusOK, "updateTiket.html", gin.H{})
+	})
+	//Handle the data submission in update ticket form
+	router.POST("/Admin/addMenu/addTicket", func(c *gin.Context) {
+		id, err := strconv.Atoi(c.PostForm("id"))
+		if err != nil {
+			fmt.Println(err)
+			os.Exit(1)
+		}
+
+		jenistiket, err := strconv.Atoi(c.PostForm("jenis"))
+		if err != nil {
+			fmt.Println(err)
+			os.Exit(1)
+		}
+
+		hargatiket, err := strconv.Atoi(c.PostForm("harga"))
+		if err != nil {
+			fmt.Println(err)
+			os.Exit(1)
+		}
+
+		stoktiket, err := strconv.Atoi(c.PostForm("stok_tiket"))
+		if err != nil {
+			fmt.Println(err)
+			os.Exit(1)
+		}
+
+		awaltiket := c.PostForm("awal")
+		tujuantiket := c.PostForm("tujuan")
+		jamtiket := c.PostForm("jam")
+
+		wifitiket, err := strconv.ParseBool(c.PostForm("wifi"))
+		if err != nil {
+			fmt.Println(err)
+			os.Exit(1)
+		}
+
+		mealtiket, err := strconv.ParseBool(c.PostForm("meal"))
+		if err != nil {
+			fmt.Println(err)
+			os.Exit(1)
+		}
+
+		baggagetiket, err := strconv.ParseBool(c.PostForm("baggage"))
+		if err != nil {
+			fmt.Println(err)
+			os.Exit(1)
+		}
+
+		tiket.Update_ticket(id, jenistiket, hargatiket, stoktiket, awaltiket, tujuantiket, jamtiket, wifitiket, mealtiket, baggagetiket)
+
+		c.HTML(http.StatusOK, "updateTiket.html", gin.H{})
+	})
+	// Render the addmaskapai page
+	router.GET("/Admin/addMenu/addMaskapai", func(c *gin.Context) {
+		c.HTML(http.StatusOK, "addMaskapai.html", gin.H{
+			"content": "add maskapai page",
+		})
 	})
 	//Render the customer booking ticket page
 	router.GET("/buyticket/:param1/:param2", func(c *gin.Context) {

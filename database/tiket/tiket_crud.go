@@ -54,14 +54,46 @@ func connectdb() sql.DB {
 	return *db
 }
 
-func Insert_ticket(id, jenis, harga, stok_tiket int, awal, tujuan, jam string, wifi, meal, baggage bool) {
+func Insert_ticket(jenis, harga, stok_tiket int, awal, tujuan, jam string, wifi, meal, baggage bool) {
 
 	db := connectdb()
 
-	insert, err := db.Prepare("INSERT INTO tiket_data (id, jenis, awal, tujuan, jam, harga, stok_tiket, wifi, meal, baggage) VALUES (?,?,?,?,?,?,?,?,?,?)")
+	insert, err := db.Prepare("INSERT INTO tiket_data (jenis, awal, tujuan, jam, harga, stok_tiket, wifi, meal, baggage) VALUES (?,?,?,?,?,?,?,?,?)")
 	checkerr(err)
 
-	respon, err := insert.Exec(id, jenis, harga, stok_tiket, awal, tujuan, jam, wifi, meal, baggage)
+	respon, err := insert.Exec(jenis, harga, stok_tiket, awal, tujuan, jam, wifi, meal, baggage)
+	checkerr(err)
+
+	insertedid, err := respon.LastInsertId()
+	checkerr(err)
+	fmt.Print(insertedid)
+
+	insert.Close()
+}
+
+func Insert_maskapai(nama string) {
+	db := connectdb()
+
+	insert, err := db.Prepare("INSERT INTO maskapai (nama) VALUES (?)")
+	checkerr(err)
+
+	respon, err := insert.Exec(nama)
+	checkerr(err)
+
+	insertedid, err := respon.LastInsertId()
+	checkerr(err)
+	fmt.Print(insertedid)
+
+	insert.Close()
+}
+
+func Insert_jenistransportasi(nama string, maskapai int) {
+	db := connectdb()
+
+	insert, err := db.Prepare("INSERT INTO maskapai (nama, maskapai) VALUES (?,?)")
+	checkerr(err)
+
+	respon, err := insert.Exec(nama, maskapai)
 	checkerr(err)
 
 	insertedid, err := respon.LastInsertId()
@@ -78,6 +110,38 @@ func Update_ticket(id, jenis, harga, stok_tiket int, awal, tujuan, jam string, w
 	checkerr(err)
 
 	respon, err := update.Exec(jenis, harga, stok_tiket, awal, tujuan, jam, wifi, meal, baggage, id)
+	checkerr(err)
+
+	updatedid, err := respon.RowsAffected()
+	checkerr(err)
+	fmt.Print("Ticket Updated on ", updatedid)
+
+	update.Close()
+}
+
+func Update_maskapai(id int, nama string) {
+	db := connectdb()
+
+	update, err := db.Prepare("UPDATE maskapai SET nama = ?) WHERE id = ?")
+	checkerr(err)
+
+	respon, err := update.Exec(nama, id)
+	checkerr(err)
+
+	updatedid, err := respon.RowsAffected()
+	checkerr(err)
+	fmt.Print("Ticket Updated on ", updatedid)
+
+	update.Close()
+}
+
+func Update_jenistransportasi(id, maskapai int, nama string) {
+	db := connectdb()
+
+	update, err := db.Prepare("UPDATE jenis_transportasi SET nama = ?, maskapai = ?) WHERE id = ?")
+	checkerr(err)
+
+	respon, err := update.Exec(nama, maskapai, id)
 	checkerr(err)
 
 	updatedid, err := respon.RowsAffected()
