@@ -71,6 +71,38 @@ func Insert_ticket(id, jenis, harga, stok_tiket int, awal, tujuan, jam string, w
 	insert.Close()
 }
 
+func Insert_maskapai(nama string) {
+	db := connectdb()
+
+	insert, err := db.Prepare("INSERT INTO maskapai (nama) VALUES (?)")
+	checkerr(err)
+
+	respon, err := insert.Exec(nama)
+	checkerr(err)
+
+	insertedid, err := respon.LastInsertId()
+	checkerr(err)
+	fmt.Print(insertedid)
+
+	insert.Close()
+}
+
+func Insert_jenistransportasi(nama string, maskapai int) {
+	db := connectdb()
+
+	insert, err := db.Prepare("INSERT INTO maskapai (nama, maskapai) VALUES (?,?)")
+	checkerr(err)
+
+	respon, err := insert.Exec(nama, maskapai)
+	checkerr(err)
+
+	insertedid, err := respon.LastInsertId()
+	checkerr(err)
+	fmt.Print(insertedid)
+
+	insert.Close()
+}
+
 func Update_ticket(id, jenis, harga, stok_tiket int, awal, tujuan, jam string, wifi, meal, baggage bool) {
 	db := connectdb()
 

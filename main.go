@@ -126,8 +126,20 @@ func main() {
 	router.GET("/Admin/updateMenu", func(c *gin.Context) {
 		c.HTML(http.StatusOK, "adminUpdatemenu.html", gin.H{})
 	})
+	//Render the admin add maskapai form
+	router.GET("/Admin/addMenu/addMaskapai", func(c *gin.Context) {
+		nama := c.PostForm("nama")
+
+		tiket.Insert_maskapai(nama)
+
+		c.Redirect(http.StatusFound, "/home")
+
+		c.HTML(http.StatusOK, "addMaskapai.html", gin.H{})
+	})
 	//Render the admin add ticket form
 	router.GET("/Admin/addMenu/addTicket", func(c *gin.Context) {
+		JenisTiket := c.PostForm("jenis")
+
 		c.HTML(http.StatusOK, "addTicket.html", gin.H{})
 	})
 	//Render the customer booking ticket page
