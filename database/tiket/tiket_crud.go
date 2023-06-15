@@ -68,11 +68,11 @@ func connectdb() sql.DB {
 	return *db
 }
 
-func Insert_ticket(jenis, harga, stok_tiket int, awal, tujuan, jam string, wifi, meal, baggage bool) {
+func Insert_ticket(jenis int, harga int, stok_tiket int, awal string, tujuan string, jam string, wifi bool, meal bool, baggage bool) {
 
 	db := connectdb()
 
-	insert, err := db.Prepare("INSERT INTO tiket_data (jenis, awal, tujuan, jam, harga, stok_tiket, wifi, meal, baggage) VALUES (?,?,?,?,?,?,?,?,?)")
+	insert, err := db.Prepare("INSERT INTO tiket_data (jenis, awal, tujuan, jam, harga, stok_tiket, wifi, meal, bagagge) VALUES (?,?,?,?,?,?,?,?,?)")
 	checkerr(err)
 
 	respon, err := insert.Exec(jenis, harga, stok_tiket, awal, tujuan, jam, wifi, meal, baggage)
@@ -103,7 +103,7 @@ func Insert_maskapai(nama string) {
 func Insert_jenistransportasi(nama string, maskapai int) {
 	db := connectdb()
 
-	insert, err := db.Prepare("INSERT INTO maskapai (nama, maskapai) VALUES (?,?)")
+	insert, err := db.Prepare("INSERT INTO jenis_transportasi (nama, maskapai) VALUES (?,?)")
 	checkerr(err)
 
 	respon, err := insert.Exec(nama, maskapai)
@@ -135,7 +135,7 @@ func Update_ticket(id, jenis, harga, stok_tiket int, awal, tujuan, jam string, w
 func Update_maskapai(id int, nama string) {
 	db := connectdb()
 
-	update, err := db.Prepare("UPDATE maskapai SET nama = ?) WHERE id = ?")
+	update, err := db.Prepare("UPDATE maskapai SET nama = ? WHERE id = ?")
 	checkerr(err)
 
 	respon, err := update.Exec(nama, id)
@@ -162,7 +162,7 @@ func GetMaskapai(namaMaskapai string) Maskapai {
 }
 func GetJenis(namaJenis string, ForeignIdMaskapai int) JenisTransportasi {
 	db := connectdb()
-	result, err := db.Query("SELECT * FROM maskapai Where maskapai = ? AND nama = ?", ForeignIdMaskapai, namaJenis)
+	result, err := db.Query("SELECT * FROM jenis_transportasi Where maskapai = ? AND nama = ?", ForeignIdMaskapai, namaJenis)
 	checkerr(err)
 	defer result.Close()
 	var JenisTransportasiData = JenisTransportasi{}
