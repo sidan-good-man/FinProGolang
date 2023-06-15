@@ -119,6 +119,38 @@ func Update_ticket(id, jenis, harga, stok_tiket int, awal, tujuan, jam string, w
 	update.Close()
 }
 
+func Update_maskapai(id int, nama string) {
+	db := connectdb()
+
+	update, err := db.Prepare("UPDATE maskapai SET nama = ?) WHERE id = ?")
+	checkerr(err)
+
+	respon, err := update.Exec(nama, id)
+	checkerr(err)
+
+	updatedid, err := respon.RowsAffected()
+	checkerr(err)
+	fmt.Print("Ticket Updated on ", updatedid)
+
+	update.Close()
+}
+
+func Update_jenistransportasi(id, maskapai int, nama string) {
+	db := connectdb()
+
+	update, err := db.Prepare("UPDATE jenis_transportasi SET nama = ?, maskapai = ?) WHERE id = ?")
+	checkerr(err)
+
+	respon, err := update.Exec(nama, maskapai, id)
+	checkerr(err)
+
+	updatedid, err := respon.RowsAffected()
+	checkerr(err)
+	fmt.Print("Ticket Updated on ", updatedid)
+
+	update.Close()
+}
+
 func Delete_ticket(id int) {
 
 	db := connectdb()
